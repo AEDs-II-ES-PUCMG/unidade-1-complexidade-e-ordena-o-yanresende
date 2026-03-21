@@ -36,23 +36,45 @@ public class App {
         return vetor;
     }
 
+    static void imprimirResultado(String nomeAlgoritmo, IOrdenador<Integer> ordenador) {
+        System.out.printf(
+            "%-12s | Comparacoes: %10d | Movimentacoes: %10d | Tempo (ms): %10.3f%n",
+            nomeAlgoritmo,
+            ordenador.getComparacoes(),
+            ordenador.getMovimentacoes(),
+            ordenador.getTempoOrdenacao()
+        );
+    }
+
+    static void executarTesteParaTamanho(int tamanho) {
+        Integer[] vetorBase = gerarVetorObjetos(tamanho);
+
+        BubbleSort<Integer> bubbleSort = new BubbleSort<>();
+        InsertionSort<Integer> insertionSort = new InsertionSort<>();
+        SelectionSort<Integer> selectionSort = new SelectionSort<>();
+
+        Integer[] ordenadoBubble = bubbleSort.ordenar(vetorBase);
+        Integer[] ordenadoInsertion = insertionSort.ordenar(vetorBase);
+        Integer[] ordenadoSelection = selectionSort.ordenar(vetorBase);
+
+        boolean resultadosIguais = Arrays.equals(ordenadoBubble, ordenadoInsertion)
+            && Arrays.equals(ordenadoBubble, ordenadoSelection);
+
+        System.out.println("\nTamanho do vetor: " + tamanho);
+        System.out.println("Mesma ordenacao final? " + resultadosIguais);
+        imprimirResultado("BubbleSort", bubbleSort);
+        imprimirResultado("Insertion", insertionSort);
+        imprimirResultado("Selection", selectionSort);
+    }
+
 
     public static void main(String[] args) {
-        int tam = 20;
-        Integer[] vetor = gerarVetorObjetos(tam);
+        System.out.println("Comparativo de desempenho dos algoritmos de ordenacao:\n");
 
-        BubbleSort<Integer> bolha = new BubbleSort<>();
+        int[] tamanhosComparacao = { 3, 6, 12, 24, 48, 100, 500, 1_000, 2_000 };
 
-        Integer[] vetorOrdenadoBolha = bolha.ordenar(vetor);
-
-        System.out.println("\nVetor ordenado método Bolha:");
-        System.out.println("Comparações: " + bolha.getComparacoes());
-        System.out.println("Movimentações: " + bolha.getMovimentacoes());
-        System.out.println("Tempo de ordenação (ms): " + bolha.getTempoOrdenacao());
-
-        /* TO DO
-        *Fazer a implementacao do restante do main para a ordenacao 
-        *  com os algoritmos InsertionSort e SelectionSort
-        */
+        for (int tamanho : tamanhosComparacao) {
+            executarTesteParaTamanho(tamanho);
+        }
     }
 }
